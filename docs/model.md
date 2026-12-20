@@ -101,20 +101,20 @@ Against copies of the network it changes nothing measurable (32.4% at a three-pl
 24.8% at four, against even shares of 33.3% and 25%, 1,500 games each): the network simply declines
 deals that are bad for it. Stage 3 trains with the new rule, and the final player uses it.
 
-**Offering to a bot** ([`freehold/partner.py`](../freehold/partner.py)). A turn allows one proposal,
-and a refused one is a wasted turn. Against two sharks the network offers eight or nine deals a game
-and the sharks sign about a fifth of them, and the network's forecast could not tell the ones they
-would sign from the ones they would refuse: both had the same forecast gains on average. A person who
-played the shark often would learn what it signs. The partner model does that: a small classifier (two hidden layers of 128)
-that estimates the chance a scripted bot accepts a given deal. Its 72 inputs are what the proposer
-sees: both players' cash, worth, deeds, districts, buildings, income and risks before and after the
-deal, the deal itself, the forecasts, the table size and which bot the partner is. It was fit to
-29,464 offers the stage 2 network made to the bots in 3,000 games, half of them picked at random
-among the deals that would gain it something, so that the data covers deals the usual rule would
-not offer, and to the answers the bots gave. It never reads the bots' code. The bots turn out to be
-very predictable: on held-out offers it is right 99.3% of the time (log-loss 0.020, against 0.509
-for a constant guess of the 20% acceptance rate), and it stays calibrated on the offers the new rule
-makes: of the offers it gave at least an 80% chance, 98% were signed.
+**Offering to a bot** ([`freehold/partner.py`](../freehold/partner.py)). A turn allows one proposal, and
+a refused one is a wasted turn. Against two sharks the network offers eight or nine deals a game and the
+sharks sign about a fifth of them, and the network's forecast could not tell the ones they would sign
+from the ones they would refuse: both had the same forecast gains on average. A person who played the
+shark often would learn what it signs. The partner model does that: a small classifier (two hidden
+layers of 128) that estimates the chance a scripted bot accepts a given deal. Its 72 inputs are what the
+proposer sees: both players' cash, worth, deeds, districts, buildings, income and risks before and after
+the deal, the deal itself, the forecasts, the table size and which bot the partner is. It was fit to
+29,464 offers the stage 2 network made to the bots in 3,000 games, half of them picked at random among
+the deals that would gain it something, so that the data covers deals the usual rule would not offer,
+and to the answers the bots gave. It never reads the bots' code. The bots turn out to be very
+predictable: on held-out offers it is right 99.3% of the time (log-loss 0.020, against 0.509 for a
+constant guess of the 20% acceptance rate), and it stays calibrated on the offers the new rule makes: of
+the offers it gave at least an 80% chance, 98% were signed.
 
 When the partner is a known scripted bot, the proposer offers the deal with the largest expected
 gain, the chance of acceptance times its own forecast gain (at least 1 point if signed), with no
@@ -221,6 +221,38 @@ gave up a little strength against networks for its gain against the bots. Averag
 that is 0.7 points below an even share, within the one point that the rule fixed before the
 comparison allows ([`scripts/reproduce.sh`](../scripts/reproduce.sh)), so stage 3 is the final
 network.
+
+## After stage 3: one more push
+
+Stage 3 ended a tenth of a point short of the goal of more than 80% at three players against two sharks,
+so about two more hours went into it. Everything was tried on the tuning games, where the stage-3
+network wins 80.5% and 80.4% of 4,000 three-player games against two sharks on two seeds:
+
+* **Deal margins.** Accepting only deals the forecast says are worth at least 1 or 3 points (instead of
+  0.2), or offering only ones worth at least 0 or 2 points (instead of 1): 79.7% to 80.6%.
+* **Finer prices.** Offering each deal at nine prices instead of five, so the partner model can find the
+  cheapest one a shark still signs: 80.1%.
+* **Weight averaging.** The mean of stage 3's checkpoints from update 100 to 200: 81.1% and 79.7% on the
+  two seeds.
+* **Stage 4.** One more hour of PPO from the stage-3 network: three-player tables 70% of the time (two
+  and four players 5% and 25%), sharks 85% of the bots (eager 10%, saver 5%), self-play and snapshots
+  30% as before, the learning rate from 5e-5 down to 1e-5 and no entropy bonus. Its checkpoints, scored
+  every 40 updates, rose from 79.4% at update 40 to 81.7% and 81.8% at the end (update 202).
+
+The first three are within the noise of those games (about ±1.2 points). For stage 4 a rule was written
+down before any of its checkpoints was scored ([`scripts/reproduce.sh`](../scripts/reproduce.sh), step
+`stage4`): the checkpoint with the best total over the two tuning seeds, which was the last, replaces
+stage 3 only if, on the evaluation games, it wins more three-player games against two sharks than stage
+3 (8,000 games), at least 57% of four-player games against three, and head to head with stage 3 it is no
+more than one point below an even share, luck-adjusted and averaged over table sizes.
+
+On the evaluation games it won 81.8% at three players (95% interval 81.0–82.6%), against stage 3's
+79.9%, and 58.4% at four (57.4–59.5%), so the first two conditions hold. Head to head with stage 3,
+luck-adjusted, it wins 44.6% at two players, 32.9% at three and 25.3% at four (even shares 50%, 33.3%
+and 25%), 1.8 points below an even share on average: the hour spent on three-player tables against bots
+cost it heads-up play. The third condition fails, so stage 3 stays the final network, and stage 4 is
+included as [`weights/stage4.safetensors`](../weights/stage4.safetensors) for anyone who wants the
+stronger player against the bots.
 
 ## Luck accounting
 

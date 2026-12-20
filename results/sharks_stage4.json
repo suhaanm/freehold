@@ -1,0 +1,30 @@
+{
+ "nets": [
+  "weights/stage4.safetensors"
+ ],
+ "games": 8000,
+ "styles": true,
+ "partners": "weights/partners.safetensors",
+ "results": {
+  "weights/stage4.safetensors 3p": {
+   "weights": "weights/stage4.safetensors",
+   "np": 3,
+   "fair": 0.3333333333333333,
+   "ai": {
+    "win": 0.818,
+    "se": 0.004313872969849716,
+    "seats": 8000
+   }
+  },
+  "weights/stage4.safetensors 4p": {
+   "weights": "weights/stage4.safetensors",
+   "np": 4,
+   "fair": 0.25,
+   "ai": {
+    "win": 0.58447888027993,
+    "se": 0.005509113110702532,
+    "seats": 8002
+   }
+  }
+ }
+}

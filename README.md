@@ -18,6 +18,9 @@ dice and cards so far. [Full game (MP4)](media/selfplay.mp4).*
 
 * Against two copies of the shark bot, the strongest scripted player, it wins **79.9%** of three-player
   games (an even share is 33%); against three, **58.0%** of four-player games (25%); head to head, 90%.
+* One more hour of training aimed at three-player tables (stage 4) wins **81.8%** of them against two
+  sharks, but gives up heads-up strength, so by a rule fixed in advance it ships as a second network
+  rather than the default.
 * The largest single gain came from outside the network: a small model, learned from offers made to the
   bots, of which deals they will sign. It turns wasted proposals into deals: +5 points at three players
   and +6 at four.
@@ -33,7 +36,8 @@ dice and cards so far. [Full game (MP4)](media/selfplay.mp4).*
 * [The game](#the-game)
 * [Quick start](#quick-start)
 * [How it works](#how-it-works): engine, network, deals, training, search, luck accounting
-* [Results](#results): strength, each change, the partner model, losses, training, search, forecast, luck
+* [Results](#results): strength, one more push, each change, the partner model, losses, training, search,
+  forecast, luck
 * [What it learned](#what-it-learned)
 * [Repository layout](#repository-layout)
 * [Reproducing everything](#reproducing-everything)
@@ -51,11 +55,11 @@ it is may **propose one deal** (deeds and cash either way) to any other player. 
 wins; at 200 rounds the richest does.
 
 Everything is original: the board, names, prices, rent tables and cards. The economy is designed rather
-than typed in: prices grow linearly around the board, rent is a fixed yield on what the owner has invested
-(with the biggest step at the third house), and an exact Markov chain of where tokens land checks that
-every district pays back in a similar time. Which cards are left in each deck is public, so nothing is
-hidden: only the dice and the next card are left to chance. Full rules: [docs/rules.md](docs/rules.md); economy:
-[docs/economy.md](docs/economy.md).
+than typed in: prices grow linearly around the board, rent is a fixed yield on what the owner has
+invested (with the biggest step at the third house), and an exact Markov chain of where tokens land
+checks that every district pays back in a similar time. Which cards are left in each deck is public, so
+nothing is hidden: only the dice and the next card are left to chance. Full rules:
+[docs/rules.md](docs/rules.md); economy: [docs/economy.md](docs/economy.md).
 
 ![landing rates and paybacks](media/economy.png)
 
@@ -168,6 +172,10 @@ players, the rest against itself and its snapshots. No entropy bonus and a gentl
 fine-tuning of a policy that is already good. It is the fifth try at this stage; the earlier four, and
 what this one gave up for its gain, are in [docs/model.md](docs/model.md#stage-3-against-the-bots).
 
+**Stage 4: one more push** (1 hour). The same again from the stage 3 network, with three-player tables
+70% of the time, sharks 85% of the bots and half the learning rate. It is stronger against the bots and
+weaker heads-up, and is kept as a second network ([results](#one-more-push)).
+
 ### Search
 
 ![search](media/search.svg)
@@ -203,12 +211,26 @@ Against two sharks at three players the final network wins **79.9%** of 8,000 ga
 79.0–80.8%; an even share is 33%), and against three sharks at four players **58.0%** (57.0–59.1%; an
 even share is 25%). Head to head it beats the shark 90% of the time, and at a table of three eager bots
 it wins 91%. The goal set for this run was more than 80% at three players: it ends a tenth of a point
-short, with 80% inside the interval.
+short, with 80% inside the interval. Stage 4 ([below](#one-more-push)) gets past it, at a cost.
 
 Not told which seats are bots, the same network wins 73.2% and 51.2% (8,000 games each): knowing who
 it is playing is worth about seven points at both table sizes, through the partner model and what
 stage 3 learned about the bots. Stages 1 and 2, as they played when they were trained, won 68–69% and
 47%. The bars above are 1,000 games per table.
+
+### One more push
+
+Stage 3 ended a tenth of a point short of the goal, so it got one more hour of training aimed at three-
+player tables against sharks (stage 4), under a rule written down before any of its checkpoints was
+scored ([docs/model.md](docs/model.md#after-stage-3-one-more-push)). On the same evaluation games stage
+4 wins **81.8%** at three players against two sharks (95% interval 81.0–82.6%) and 58.4% at four against
+three. But head to head with stage 3 it wins only 44.6% at two players, luck-adjusted, and the rule
+required it to stay within a point of an even share averaged over table sizes; it ends 1.8 points below.
+So stage 3 stays the default network, and stage 4 is included as
+[`weights/stage4.safetensors`](weights/stage4.safetensors): the stronger player against the bots, the
+weaker one heads-up (`--weights weights/stage4.safetensors` in any of the scripts). Three cheaper ideas
+did nothing measurable on the tuning games: different deal margins, finer prices on offers to the bots,
+and averaging stage 3's last checkpoints.
 
 ### One change at a time
 
@@ -365,10 +387,10 @@ docs/              rules, economy, model
 ## Reproducing everything
 
 [`scripts/reproduce.sh`](scripts/reproduce.sh) runs every step from an empty checkout: build, test,
-stage 1, stage 2, the choice between them, the partner model, stage 3, the final choice, evaluation,
-video and figures (about 7 hours of training and 2.5 of evaluation on an Apple-silicon laptop, using
-about half the machine). Each step can be run on its own, e.g. `STEP=eval bash scripts/reproduce.sh`.
-The two choices follow rules written down before their comparisons were run.
+stage 1, stage 2, the choice between them, the partner model, stage 3, the final choice, stage 4,
+evaluation, video and figures (about 8 hours of training and 3 of evaluation on an Apple-silicon laptop,
+using about half the machine). Each step can be run on its own, e.g. `STEP=eval bash
+scripts/reproduce.sh`. The three choices follow rules written down before their comparisons were run.
 
 ## License
 

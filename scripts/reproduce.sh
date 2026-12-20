@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Everything behind the write-up, from an empty checkout. About 7 hours of training and 2.5 hours of
+# Everything behind the write-up, from an empty checkout. About 8 hours of training and 3 hours of
 # evaluation on an Apple-silicon laptop; each step can also be run on its own.
 #
 #   bash scripts/reproduce.sh            # all of it
 #   STEP=eval bash scripts/reproduce.sh  # one step: build, test, train, search, pick, partners, bots,
-#                                        # final, eval, media, figures
+#                                        # final, stage4, eval, media, figures
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
@@ -12,12 +12,17 @@ STEP=${STEP:-all}
 PPO=weights/ppo.safetensors
 AZ=weights/azero.safetensors
 S3=weights/stage3.safetensors
+S4=weights/stage4.safetensors
 FINAL=weights/freehold.safetensors
 G=${GAMES:-1000}
 S3_HOURS=4  # the length of the learning-rate schedule; the run stops after 200 updates (about 0.9 hours)
 S3_CFG='{"lr": 1e-4, "lr_end": 2e-5, "ent": 0.0, "ent_end": 0.0, "p_players": [0.1, 0.55, 0.35],
   "p_self": 0.2, "p_pool": 0.1, "bot_mix": [["shark", 0.75], ["eager", 0.15], ["saver", 0.05],
   ["random", 0.05]], "partners": "weights/partners.safetensors", "max_updates": 200, "seed": 6}'
+
+S4_CFG='{"lr": 5e-5, "lr_end": 1e-5, "ent": 0.0, "ent_end": 0.0, "p_players": [0.05, 0.7, 0.25],
+  "p_self": 0.2, "p_pool": 0.1, "bot_mix": [["shark", 0.85], ["eager", 0.1], ["saver", 0.05]],
+  "partners": "weights/partners.safetensors", "seed": 11}'
 
 run() { [[ "$STEP" == all || "$STEP" == "$1" ]]; }
 
@@ -87,6 +92,40 @@ better = s['$S3 3p']['ai']['win'] > s['$B 3p']['ai']['win']
 edge = sum(v['a']['win_adjusted'] - 1 / v['np'] for v in h.values()) / len(h)
 print('$S3' if better and edge >= -0.01 else '$B')")
   cp "$pick" $FINAL && cp "$pick.json" $FINAL.json
+  echo "final network: $pick"
+fi
+
+if run stage4; then
+  # Stage 4: one more hour of PPO from the final network, mostly three-player tables against sharks.
+  $PY scripts/train.py --run runs/stage4 --hours 1 --threads 5 --init $FINAL --cfg "$S4_CFG"
+  # Rule fixed before looking (runs/stage4_rule.txt in the original run): the candidate is the checkpoint
+  # (every 40 updates, and the last) with the best three-player rate against two sharks on tuning seeds 101
+  # and 202, 4,000 games each. It replaces the final network only if, on the evaluation seed, it wins more
+  # three-player games against two sharks than the final network (8,000 games), at least 57% of four-player
+  # games against three, and its head-to-head edge with the final network, luck-adjusted and averaged over
+  # 2, 3 and 4 players, is no more than one point below an even share.
+  cand=$($PY -c "
+import glob, os
+from freehold.tournament import play_match
+P = '?partners=weights/partners.safetensors'
+cks = {int(os.path.basename(f)[5:10]): f for f in glob.glob('runs/stage4/ckpt_*.safetensors')}
+us = [u for u in cks if u % 40 == 0 and u > 0] + [max(cks)]
+def rate(f):
+    s = 'net:' + f + P
+    return sum(play_match([s, 'bot:shark', 'bot:shark'], 4000, seed=k).rate(s)[0] for k in (101, 202))
+print(max((cks[u] for u in set(us)), key=rate))")
+  cp "$cand" $S4 && cp "$cand.json" $S4.json
+  $PY scripts/evaluate.py sharks --weights $S4 --games 8000 --name sharks_stage4
+  $PY scripts/evaluate.py h2h --weights $S4 --other $FINAL --games 600 --luck --name h2h_stage4
+  pick=$($PY -c "
+import json
+s = json.load(open('results/sharks_stage4.json'))['results']
+f = json.load(open('results/sharks_stages.json'))['results']['$S3 3p']['ai']['win']
+h = json.load(open('results/h2h_stage4.json'))['results']
+edge = sum(v['a']['win_adjusted'] - 1 / v['np'] for v in h.values()) / len(h)
+ok = s['$S4 3p']['ai']['win'] > f and s['$S4 4p']['ai']['win'] >= 0.57 and edge >= -0.01
+print('$S4' if ok else '$FINAL')")
+  [[ "$pick" == "$S4" ]] && cp $S4 $FINAL && cp $S4.json $FINAL.json
   echo "final network: $pick"
 fi
 
