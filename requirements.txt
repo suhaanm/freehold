@@ -1,0 +1,5 @@
+mlx>=0.33
+numpy>=2.0
+pillow>=11.0
+matplotlib>=3.9
+pytest>=8.0

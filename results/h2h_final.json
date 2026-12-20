@@ -1,0 +1,78 @@
+{
+ "a": "weights/stage3.safetensors",
+ "b": "weights/azero.safetensors",
+ "results": {
+  "2p": {
+   "np": 2,
+   "specs": [
+    "net:weights/stage3.safetensors",
+    "net:weights/azero.safetensors"
+   ],
+   "a": {
+    "win": 0.5416666666666666,
+    "se": 0.020341414605384456,
+    "seats": 600,
+    "win_adjusted": 0.518906354533198,
+    "se_adjusted": 0.0185669022979994
+   },
+   "b": {
+    "win": 0.4583333333333333,
+    "se": 0.02034141460538446,
+    "seats": 600,
+    "win_adjusted": 0.4810936169832712,
+    "se_adjusted": 0.018566900121454274
+   },
+   "rounds": 103.71166666666667,
+   "trades": 0.0
+  },
+  "4p": {
+   "np": 4,
+   "specs": [
+    "net:weights/stage3.safetensors",
+    "net:weights/azero.safetensors",
+    "net:weights/stage3.safetensors",
+    "net:weights/azero.safetensors"
+   ],
+   "a": {
+    "win": 0.25083333333333335,
+    "se": 0.012513858058908872,
+    "seats": 1200,
+    "win_adjusted": 0.2380662021867465,
+    "se_adjusted": 0.007023532123825739
+   },
+   "b": {
+    "win": 0.24916666666666668,
+    "se": 0.012486080212543651,
+    "seats": 1200,
+    "win_adjusted": 0.26193379823564705,
+    "se_adjusted": 0.007413330229670612
+   },
+   "rounds": 45.346666666666664,
+   "trades": 3.8983333333333334
+  },
+  "3p": {
+   "np": 3,
+   "specs": [
+    "net:weights/stage3.safetensors",
+    "net:weights/azero.safetensors",
+    "net:weights/azero.safetensors"
+   ],
+   "a": {
+    "win": 0.295,
+    "se": 0.018617867761910867,
+    "seats": 600,
+    "win_adjusted": 0.30410458612837826,
+    "se_adjusted": 0.009898970055007257
+   },
+   "b": {
+    "win": 0.3525,
+    "se": 0.01379141490203235,
+    "seats": 1200,
+    "win_adjusted": 0.34794770041027123,
+    "se_adjusted": 0.006926551621264437
+   },
+   "rounds": 44.611666666666665,
+   "trades": 2.71
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "games": 4000,
+ "steps": [
+  {
+   "step": "stage 1",
+   "spec": "weights/ppo.safetensors?partner=0.004",
+   "styles": true,
+   "3p": {
+    "win": 0.6893276680829793,
+    "se": 0.0073161039618276505,
+    "seats": 4001
+   },
+   "4p": {
+    "win": 0.46088477880529866,
+    "se": 0.007880480592840062,
+    "seats": 4001
+   }
+  },
+  {
+   "step": "stage 2",
+   "spec": "weights/azero.safetensors?partner=0.004",
+   "styles": true,
+   "3p": {
+    "win": 0.6943264183954011,
+    "se": 0.007283271879182278,
+    "seats": 4001
+   },
+   "4p": {
+    "win": 0.4646338415396151,
+    "se": 0.007884907467275494,
+    "seats": 4001
+   }
+  },
+  {
+   "step": "new deal rule",
+   "spec": "weights/azero.safetensors",
+   "styles": true,
+   "3p": {
+    "win": 0.72725,
+    "se": 0.007041971270532137,
+    "seats": 4000
+   },
+   "4p": {
+    "win": 0.5175,
+    "se": 0.007900850428909536,
+    "seats": 4000
+   }
+  },
+  {
+   "step": "partner model",
+   "spec": "weights/azero.safetensors?partners=weights/partners.safetensors",
+   "styles": true,
+   "3p": {
+    "win": 0.7790552361909523,
+    "se": 0.006559061553796118,
+    "seats": 4001
+   },
+   "4p": {
+    "win": 0.5793551612096975,
+    "se": 0.007804515486681429,
+    "seats": 4001
+   }
+  },
+  {
+   "step": "stage 3",
+   "spec": "weights/freehold.safetensors?partners=weights/partners.safetensors",
+   "styles": true,
+   "3p": {
+    "win": 0.7938015496125969,
+    "se": 0.006396087466380505,
+    "seats": 4001
+   },
+   "4p": {
+    "win": 0.5777777777777777,
+    "se": 0.00780458294384322,
+    "seats": 4005
+   }
+  },
+  {
+   "step": "stage 3, not told who the bots are",
+   "spec": "weights/freehold.safetensors?partners=weights/partners.safetensors",
+   "styles": false,
+   "3p": {
+    "win": 0.7305194805194806,
+    "se": 0.007011848989318595,
+    "seats": 4004
+   },
+   "4p": {
+    "win": 0.50925,
+    "se": 0.007904341172735398,
+    "seats": 4000
+   }
+  }
+ ]
+}

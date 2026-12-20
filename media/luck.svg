@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430" role="img" aria-label="Luck accounting: realised forecast minus expected forecast at every roll and card"><title>Luck accounting: realised forecast minus expected forecast at every roll and card</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker></defs>
+<rect width="1180" height="430" rx="14" fill="#111a2d"/>
+<text x="32.0" y="44.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#e8e6e1" text-anchor="start" font-weight="700">Luck accounting</text>
+<text x="32.0" y="68.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa3b5" text-anchor="start" font-weight="400">At every roll and card the engine expands all outcomes to the next decision and the network forecasts each one.</text>
+<text x="32.0" y="112.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400" font-style="italic">you stand on Grist Lane</text>
+<polygon points="110,191 144,225 110,259 76,225" fill="#2a2a1a" stroke="#d28e05" stroke-width="2"/>
+<text x="110.0" y="230.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#e8e6e1" text-anchor="middle" font-weight="600">roll</text>
+<text x="352.0" y="112.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#9aa3b5" text-anchor="start" font-weight="400">odds</text>
+<text x="430.0" y="112.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b5" text-anchor="start" font-weight="400">outcome</text>
+<text x="640.0" y="112.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b5" text-anchor="start" font-weight="400">your forecast</text>
+<polyline points="146.0,225.0 316.0,140.0" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="140.0" r="12" fill="#1e2f2a" stroke="#00a888" stroke-width="2"/>
+<text x="352.0" y="144.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400">0.028</text>
+<text x="430.0" y="144.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">double 1s: buy Canal Barge?</text>
+<text x="640.0" y="144.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">31%</text>
+<polyline points="146.0,225.0 316.0,185.0" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="185.0" r="12" fill="#00a888" stroke="#00a888" stroke-width="2"/>
+<text x="352.0" y="189.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400">0.056</text>
+<text x="430.0" y="189.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="600">3: rent on Hemp Row</text>
+<text x="640.0" y="189.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">22%</text>
+<text x="690.0" y="189.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#00a888" text-anchor="start" font-weight="400">&lt;- rolled</text>
+<polyline points="146.0,225.0 316.0,230.0" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="230.0" r="12" fill="#1e2f2a" stroke="#00a888" stroke-width="2"/>
+<text x="352.0" y="234.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400">0.139</text>
+<text x="430.0" y="234.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">6: Plaza, nothing happens</text>
+<text x="640.0" y="234.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">29%</text>
+<polyline points="146.0,225.0 316.0,275.0" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="275.0" r="12" fill="#1e2f2a" stroke="#00a888" stroke-width="2"/>
+<text x="352.0" y="279.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400">0.139</text>
+<text x="430.0" y="279.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">8: Fortune card</text>
+<text x="640.0" y="279.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">26%</text>
+<polyline points="146.0,225.0 316.0,320.0" fill="none" stroke="#9aa3b5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="320.0" r="12" fill="#1e2f2a" stroke="#00a888" stroke-width="2"/>
+<text x="352.0" y="324.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400">0.028</text>
+<text x="430.0" y="324.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">double 6s: buy Funicular?</text>
+<text x="640.0" y="324.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">33%</text>
+<text x="430.0" y="356.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400" font-style="italic">... 15 outcomes in all, doubles counted apart;</text>
+<text x="430.0" y="374.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400" font-style="italic">a card draw branches on what is left in its deck</text>
+<text x="430.0" y="406.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#e8e6e1" text-anchor="start" font-weight="400">expected over all outcomes: 28%</text>
+<rect x="790.0" y="112.0" width="360.0" height="250.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="810.0" y="142.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">luck = realised - expected</text>
+<text x="810.0" y="166.0" font-family="Menlo, SFMono-Regular, Consolas, monospace" font-size="13" fill="#00a888" text-anchor="start" font-weight="400">here: 22% - 28% = -6 points</text>
+<text x="810.0" y="202.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">Its expectation is exactly zero, whatever</text>
+<text x="810.0" y="222.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">the forecaster. Summed over a game and</text>
+<text x="810.0" y="242.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">taken from the result, it leaves an</text>
+<text x="810.0" y="262.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">unbiased score with most of the dice</text>
+<text x="810.0" y="282.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">noise gone, so fewer games are needed</text>
+<text x="810.0" y="302.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">to tell two players apart.</text>
+<text x="810.0" y="338.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#9aa3b5" text-anchor="start" font-weight="400" font-style="italic">numbers on this page are illustrative</text>
+</svg>

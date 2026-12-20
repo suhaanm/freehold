@@ -1,0 +1,30 @@
+{
+ "nets": [
+  "weights/freehold.safetensors"
+ ],
+ "games": 8000,
+ "styles": false,
+ "partners": "weights/partners.safetensors",
+ "results": {
+  "weights/freehold.safetensors 3p": {
+   "weights": "weights/freehold.safetensors",
+   "np": 3,
+   "fair": 0.3333333333333333,
+   "ai": {
+    "win": 0.7315,
+    "se": 0.004954893414595313,
+    "seats": 8000
+   }
+  },
+  "weights/freehold.safetensors 4p": {
+   "weights": "weights/freehold.safetensors",
+   "np": 4,
+   "fair": 0.25,
+   "ai": {
+    "win": 0.512,
+    "se": 0.005588559742903354,
+    "seats": 8000
+   }
+  }
+ }
+}

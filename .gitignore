@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+engine/libfreehold.so
+runs/
+.pytest_cache/
+.DS_Store
+media/frames/

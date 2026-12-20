@@ -1,0 +1,23 @@
+== all shark, 2/3/4 players
+4000 games in 1.21s (3301 games/s, 0.47M turns/s); engine errors 0
+  2p: rounds mean 85.4 median 65 p90 200; ended by cap 14.2%; trades/game 0.00; auctions/game 8.3
+  3p: rounds mean 43.4 median 41 p90 61; ended by cap 0.0%; trades/game 4.13; auctions/game 7.4
+  4p: rounds mean 40.7 median 38 p90 58; ended by cap 0.0%; trades/game 5.26; auctions/game 5.4
+  2p shark   win  50.0% of 2668
+  3p shark   win  33.3% of 3999
+  4p shark   win  25.0% of 5332
+== mixed tables
+4000 games in 2.08s (1925 games/s, 0.38M turns/s); engine errors 0
+  2p: rounds mean 82.4 median 65 p90 200; ended by cap 11.8%; trades/game 0.00; auctions/game 8.9
+  3p: rounds mean 59.4 median 52 p90 90; ended by cap 1.7%; trades/game 1.41; auctions/game 6.4
+  4p: rounds mean 79.1 median 55 p90 200; ended by cap 14.7%; trades/game 1.53; auctions/game 6.5
+  2p eager   win  50.4% of 1000
+  2p saver   win  34.8% of 1000
+  2p shark   win  57.4% of 2000
+  3p eager   win  52.3% of 1000
+  3p saver   win   6.9% of 1000
+  3p shark   win  40.8% of 1000
+  4p eager   win  50.9% of 1000
+  4p random  win   0.9% of 1000
+  4p saver   win   4.1% of 1000
+  4p shark   win  44.1% of 1000

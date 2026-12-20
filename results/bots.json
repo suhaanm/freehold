@@ -1,0 +1,106 @@
+{
+ "weights": "weights/freehold.safetensors",
+ "games": 1000,
+ "styles": true,
+ "partners": "weights/partners.safetensors",
+ "results": {
+  "2p vs shark": {
+   "np": 2,
+   "games": 1000,
+   "fair": 0.5,
+   "rounds": 94.785,
+   "trades": 0.0,
+   "capped": 0.135,
+   "ai": {
+    "win": 0.904,
+    "se": 0.009315793041926167,
+    "seats": 1000
+   },
+   "seconds": 4.71937894821167
+  },
+  "3p vs 2 shark": {
+   "np": 3,
+   "games": 1000,
+   "fair": 0.3333333333333333,
+   "rounds": 46.782,
+   "trades": 4.426,
+   "capped": 0.003,
+   "ai": {
+    "win": 0.784,
+    "se": 0.013013224043256921,
+    "seats": 1000
+   },
+   "seconds": 10.220072746276855
+  },
+  "4p vs 3 shark": {
+   "np": 4,
+   "games": 1003,
+   "fair": 0.25,
+   "rounds": 42.78863409770688,
+   "trades": 6.130608175473579,
+   "capped": 0.0019940179461615153,
+   "ai": {
+    "win": 0.580259222333001,
+    "se": 0.015583002513267986,
+    "seats": 1003
+   },
+   "seconds": 8.919631958007812
+  },
+  "4p vs shark+eager+saver": {
+   "np": 4,
+   "games": 1000,
+   "fair": 0.25,
+   "rounds": 51.802,
+   "trades": 3.752,
+   "capped": 0.008,
+   "ai": {
+    "win": 0.663,
+    "se": 0.014947608504372864,
+    "seats": 1000
+   },
+   "seconds": 18.508486032485962
+  },
+  "2p vs eager": {
+   "np": 2,
+   "games": 1001,
+   "fair": 0.5,
+   "rounds": 92.96703296703296,
+   "trades": 0.0,
+   "capped": 0.12987012987012986,
+   "ai": {
+    "win": 0.8941058941058941,
+    "se": 0.009725531259150887,
+    "seats": 1001
+   },
+   "seconds": 5.042268991470337
+  },
+  "4p vs 3 eager": {
+   "np": 4,
+   "games": 1000,
+   "fair": 0.25,
+   "rounds": 46.058,
+   "trades": 3.084,
+   "capped": 0.004,
+   "ai": {
+    "win": 0.914,
+    "se": 0.008865889690267975,
+    "seats": 1000
+   },
+   "seconds": 11.735970973968506
+  },
+  "4p vs 3 random": {
+   "np": 4,
+   "games": 1000,
+   "fair": 0.25,
+   "rounds": 132.705,
+   "trades": 0.0,
+   "capped": 0.488,
+   "ai": {
+    "win": 0.892,
+    "se": 0.009815090422405694,
+    "seats": 1000
+   },
+   "seconds": 119.0488109588623
+  }
+ }
+}

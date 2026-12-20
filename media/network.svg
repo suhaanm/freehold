@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" role="img" aria-label="Freehold network: one transformer over game, player and space tokens, three heads"><title>Freehold network: one transformer over game, player and space tokens, three heads</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker></defs>
+<rect width="1180" height="560" rx="14" fill="#111a2d"/>
+<text x="32.0" y="44.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#e8e6e1" text-anchor="start" font-weight="700">The network</text>
+<text x="32.0" y="68.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa3b5" text-anchor="start" font-weight="400">388,972 parameters. One transformer over 45 tokens; every output is read off the token it is about.</text>
+<rect x="32.0" y="110.0" width="300.0" height="70.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="32.0" y="120.0" width="4" height="50.0" rx="2" fill="#d6b262"/>
+<text x="48.0" y="134.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">1 game token</text>
+<text x="48.0" y="154.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">round, phase, bank houses, decks,</text>
+<text x="48.0" y="171.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">auction and debt in progress</text>
+<rect x="32.0" y="196.0" width="300.0" height="88.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="32.0" y="206.0" width="4" height="68.0" rx="2" fill="#00a888"/>
+<text x="48.0" y="220.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">4 player tokens</text>
+<text x="48.0" y="240.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">seats relative to the one deciding:</text>
+<text x="48.0" y="257.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">cash, position, Lockup,</text>
+<text x="48.0" y="275.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">worth, what each could raise</text>
+<rect x="32.0" y="300.0" width="300.0" height="104.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="32.0" y="310.0" width="4" height="84.0" rx="2" fill="#338ced"/>
+<text x="48.0" y="324.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">40 space tokens</text>
+<text x="48.0" y="344.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">owner (relative), buildings, mortgage,</text>
+<text x="48.0" y="361.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">district progress, rent now and next,</text>
+<text x="48.0" y="379.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">+ fixed table: price, rents, landing rate</text>
+<text x="32.0" y="430.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b5" text-anchor="start" font-weight="400" font-style="italic">empty seats are masked out of attention</text>
+<rect x="400.0" y="140.0" width="330.0" height="260.0" rx="10" fill="#1c2a47" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="565.0" y="174.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#e8e6e1" text-anchor="middle" font-weight="600">transformer</text>
+<text x="565.0" y="196.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b5" text-anchor="middle" font-weight="400">4 blocks, width 96, 4 heads</text>
+<rect x="430.0" y="216.0" width="270.0" height="32.0" rx="7" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="565.0" y="237.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="middle" font-weight="400">attention + MLP</text>
+<rect x="430.0" y="258.0" width="270.0" height="32.0" rx="7" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="565.0" y="279.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="middle" font-weight="400">attention + MLP</text>
+<rect x="430.0" y="300.0" width="270.0" height="32.0" rx="7" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="565.0" y="321.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="middle" font-weight="400">attention + MLP</text>
+<rect x="430.0" y="342.0" width="270.0" height="32.0" rx="7" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<text x="565.0" y="363.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="middle" font-weight="400">attention + MLP</text>
+<text x="565.0" y="426.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b5" text-anchor="middle" font-weight="400" font-style="italic">learned bias per head for every token pair:</text>
+<text x="565.0" y="444.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b5" text-anchor="middle" font-weight="400" font-style="italic">board geometry it can learn (dice reach, districts)</text>
+<polyline points="338.0,145.0 370.0,145.0 370.0,270.0 394.0,270.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="338.0,240.0 370.0,240.0 370.0,270.0 394.0,270.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="338.0,352.0 370.0,352.0 370.0,270.0 394.0,270.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<rect x="800.0" y="92.0" width="350.0" height="104.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="800.0" y="102.0" width="4" height="84.0" rx="2" fill="#338ced"/>
+<text x="816.0" y="116.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">space head  (per space)</text>
+<text x="816.0" y="136.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">4 logits on each space's token: build,</text>
+<text x="816.0" y="153.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">sell (22 streets), mortgage, pay off</text>
+<text x="816.0" y="171.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">(28 deeds) = 100 actions</text>
+<rect x="800.0" y="214.0" width="350.0" height="104.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="800.0" y="224.0" width="4" height="84.0" rx="2" fill="#d6b262"/>
+<text x="816.0" y="238.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">global head  (game token + pool)</text>
+<text x="816.0" y="258.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">end turn, Lockup choices, buy,</text>
+<text x="816.0" y="275.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">decline, 17 sealed-bid levels</text>
+<text x="816.0" y="293.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">= 23 actions</text>
+<rect x="800.0" y="336.0" width="350.0" height="120.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="800.0" y="346.0" width="4" height="100.0" rx="2" fill="#00a888"/>
+<text x="816.0" y="360.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">value head  (per player token)</text>
+<text x="816.0" y="380.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">one logit per seat, softmax over the</text>
+<text x="816.0" y="397.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">seats still alive = each player's</text>
+<text x="816.0" y="415.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">chance of winning; also prices trades</text>
+<polyline points="736.0,270.0 770.0,270.0 770.0,144.0 794.0,144.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="736.0,270.0 770.0,270.0 770.0,266.0 794.0,266.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="736.0,270.0 770.0,270.0 770.0,396.0 794.0,396.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<text x="800.0" y="490.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">policy = softmax over the 123 actions, illegal ones masked</text>
+<text x="800.0" y="510.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">(trades are not policy actions: the value head scores them)</text>
+</svg>

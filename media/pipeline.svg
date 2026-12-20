@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" width="1180" height="470" role="img" aria-label="Training pipeline: engine, PPO self-play, search-guided self-play, then fine-tuning against bots"><title>Training pipeline: engine, PPO self-play, search-guided self-play, then fine-tuning against bots</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b5"/></marker></defs>
+<rect width="1180" height="470" rx="14" fill="#111a2d"/>
+<text x="32.0" y="44.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" fill="#e8e6e1" text-anchor="start" font-weight="700">Training</text>
+<text x="32.0" y="68.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9aa3b5" text-anchor="start" font-weight="400">One network for 2, 3 and 4 players, trained from nothing in about seven hours on one laptop.</text>
+<rect x="32.0" y="100.0" width="250.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="32.0" y="110.0" width="4" height="130.0" rx="2" fill="#d6b262"/>
+<text x="48.0" y="124.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">C++ engine</text>
+<text x="48.0" y="144.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">rules as a state machine, exact</text>
+<text x="48.0" y="161.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">dice and card odds, deal</text>
+<text x="48.0" y="179.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">candidates, bots, tree search</text>
+<text x="48.0" y="196.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">~3,000 bot games/s per core</text>
+<rect x="318.0" y="100.0" width="250.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="318.0" y="110.0" width="4" height="130.0" rx="2" fill="#338ced"/>
+<text x="334.0" y="124.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Stage 1: PPO self-play</text>
+<text x="334.0" y="144.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">4.5 h, 768 games at a time</text>
+<text x="334.0" y="161.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">60% self, 25% past selves,</text>
+<text x="334.0" y="179.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">15% bots; reward: winning</text>
+<text x="334.0" y="196.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">critic: the network's forecast</text>
+<rect x="604.0" y="100.0" width="250.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="604.0" y="110.0" width="4" height="130.0" rx="2" fill="#e76624"/>
+<text x="620.0" y="124.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Stage 2: search-guided</text>
+<text x="620.0" y="144.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">1.75 h; every move by Gumbel</text>
+<text x="620.0" y="161.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">search; policy learns its</text>
+<text x="620.0" y="179.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">choice, the forecast its values</text>
+<text x="620.0" y="196.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">and the eventual winner</text>
+<rect x="890.0" y="100.0" width="250.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="890.0" y="110.0" width="4" height="130.0" rx="2" fill="#00a888"/>
+<text x="906.0" y="124.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Stage 3: against the bots</text>
+<text x="906.0" y="144.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">0.9 h; 70% of tables against bots</text>
+<text x="906.0" y="161.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">it is told about, mostly sharks;</text>
+<text x="906.0" y="179.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">30% self and past selves</text>
+<text x="906.0" y="196.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">keep it general</text>
+<polyline points="284.0,175.0 312.0,175.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="570.0,175.0 598.0,175.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<polyline points="856.0,175.0 884.0,175.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-linejoin="round"/>
+<rect x="32.0" y="290.0" width="330.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="32.0" y="300.0" width="4" height="130.0" rx="2" fill="#00a888"/>
+<text x="48.0" y="314.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Deals by forecast</text>
+<text x="48.0" y="334.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">engine lists deals that complete or</text>
+<text x="48.0" y="351.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">advance a district; the network</text>
+<text x="48.0" y="369.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">offers the one its forecast likes</text>
+<text x="48.0" y="386.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">best; to a bot, the best bet under</text>
+<text x="48.0" y="404.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">a learned model of what it signs</text>
+<rect x="424.0" y="290.0" width="330.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="424.0" y="300.0" width="4" height="130.0" rx="2" fill="#00a888"/>
+<text x="440.0" y="314.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Forecast from every seat</text>
+<text x="440.0" y="334.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">each position is also scored as a</text>
+<text x="440.0" y="351.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">random other player sees it, so</text>
+<text x="440.0" y="369.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">the forecast agrees whoever</text>
+<text x="440.0" y="386.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">is looking (search needs that)</text>
+<rect x="816.0" y="290.0" width="330.0" height="150.0" rx="10" fill="#18233b" stroke="#2c3a5a" stroke-width="1.5"/>
+<rect x="816.0" y="300.0" width="4" height="130.0" rx="2" fill="#d28e05"/>
+<text x="832.0" y="314.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#e8e6e1" text-anchor="start" font-weight="600">Evaluation</text>
+<text x="832.0" y="334.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">scripted bots at every table size,</text>
+<text x="832.0" y="351.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">head-to-head between stages,</text>
+<text x="832.0" y="369.0" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">luck-adjusted win rates</text>
+<text x="832.0" y="386.5" font-family="Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b5" text-anchor="start" font-weight="400">calibration of the forecast</text>
+<polyline points="157.0,250.0 157.0,284.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-dasharray="4 4" stroke-linejoin="round"/>
+<polyline points="443.0,250.0 443.0,284.0" fill="none" stroke="#9aa3b5" stroke-width="1.6" marker-end="url(#arr)" stroke-dasharray="4 4" stroke-linejoin="round"/>
+</svg>
