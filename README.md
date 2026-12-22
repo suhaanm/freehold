@@ -342,7 +342,7 @@ From 500 games between four copies of the final network:
   Ropewalk is 1.1 to 1.3 times list price; for the dear districts, the lines and the utilities it bids
   below list. Ropewalk has the shortest payback on the board, and Tannery and Millrace are the cheapest
   to build up after Saltmarsh ([docs/economy.md](docs/economy.md#payback)).
-* **It builds wide before tall.** Of every building it buys, 31% are first houses, 27% second, 20%
+* **It builds wide before tall.** Of every building it buys, 32% are first houses, 27% second, 21%
   third, 13% fourth and 8% hotels.
 * **It stays in the Lockup late.** In the first ten rounds it pays, or uses a pass, to leave at once 93%
   of the time; from round 20 on, about one time in ten. In the Lockup a player still collects rent, and
